@@ -148,10 +148,28 @@
     function textoQuando(dias) { return dias === 999 ? 'Em atraso' : dias === 0 ? 'Hoje' : dias === 1 ? 'Amanhã' : `em ${dias} dias`; }
 
     // Marca um alerta atrasado como feito (some da lista; se a data mudar, um novo alerta pode aparecer)
+    // Mostra "Desfazer" por alguns segundos
+    let __desfazerT = null;
+    function toastDesfazer(txt, aoDesfazer) {
+      let t = document.getElementById('toastApp');
+      if (!t) { t = document.createElement('div'); t.id = 'toastApp'; document.body.appendChild(t); }
+      t.textContent = '';
+      const sp = document.createElement('span'); sp.textContent = txt + ' ';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-desfazer'; b.textContent = 'Desfazer';
+      const fechar = () => { t.className = ''; clearTimeout(__desfazerT); };
+      b.addEventListener('click', () => { fechar(); aoDesfazer(); });
+      t.append(sp, b); t.className = 'mostrar com-acao';
+      clearTimeout(window.__toastT); clearTimeout(__desfazerT);
+      __desfazerT = setTimeout(() => { t.className = ''; }, 6000);
+    }
     function marcarAlertaFeito(chave, afKey) {
       const c = BASE_DADOS.cidadaos[chave]; if (!c || !afKey) return;
       c.alertasFeitos = c.alertasFeitos || {}; c.alertasFeitos[afKey] = isoLocal(new Date());
-      salvarBaseLocal(); atualizarInterface(); avisoToast('Marcado como feito.');
+      salvarBaseLocal(); atualizarInterface();
+      toastDesfazer('Marcado como feito.', () => {
+        if (c.alertasFeitos) delete c.alertasFeitos[afKey];
+        salvarBaseLocal(); atualizarInterface(); avisoToast('Desfeito.');
+      });
     }
     document.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('.btn-al-feito'); if (b) marcarAlertaFeito(b.getAttribute('data-chave'), b.getAttribute('data-k'));

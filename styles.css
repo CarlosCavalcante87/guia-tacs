@@ -794,3 +794,7 @@ html.escuro .hero-hoje { filter: invert(0.9) hue-rotate(180deg); }
 
 /* Card de Ações do Dia: Prontuário ao lado do WhatsApp, mesma altura */
 .al-acoes .btn-prontuario { flex: 1; width: auto; margin: 0; min-height: 48px; }
+
+/* Toast com botão "Desfazer" */
+#toastApp.com-acao { pointer-events: auto; }
+#toastApp .toast-desfazer { margin-left: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid #93c5fd; border-radius: 999px; background: transparent; color: #bfdbfe; font: inherit; font-weight: 700; cursor: pointer; }
