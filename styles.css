@@ -511,6 +511,9 @@ nav.tab-bar .badge-tab[style*="display: none"] { display: none !important; }
 /* Alerta atrasado: botão "Feito" */
 .btn-al-feito { display: block; width: 100%; margin-top: 8px; padding: 10px; border-radius: 10px; border: 1px solid #b91c1c; background: #fff; color: #991b1b; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
 .btn-al-feito:active { background: #fee2e2; }
+/* "Feito" dentro da linha do indicador atrasado */
+.al-item .al-texto { flex: 1; min-width: 0; }
+.al-item .btn-al-feito { flex: none; width: auto; margin: 0; padding: 6px 12px; align-self: center; white-space: nowrap; }
 
 /* ---------- Card "Ações e Prazos do Dia" (filtros em abas) ---------- */
 .card-acoes { background: #fff; border: 1px solid #e3e8ef; border-radius: 20px; padding: 18px 16px 16px; margin: 8px 0; box-shadow: var(--shadow-sm); }
@@ -788,3 +791,6 @@ html.escuro .hero-hoje { filter: invert(0.9) hue-rotate(180deg); }
     .pr-vc.fut, .pr-vc.nd { background: #f1f5f9; color: #64748b; border: 1px dashed #cbd5e1; }
     .pr-vc-g { display: flex; flex-direction: column; gap: 4px; } .pr-vc-h { font-size: .72rem; font-weight: 800; color: #475569; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; }
     .pr-vc-leg { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Card de Ações do Dia: Prontuário ao lado do WhatsApp, mesma altura */
+.al-acoes .btn-prontuario { flex: 1; width: auto; margin: 0; min-height: 48px; }
