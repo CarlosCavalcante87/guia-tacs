@@ -871,7 +871,11 @@ function idadeEmAnos(dtStr) {
         const pendenciasHtml = '';
 
         const urlWa = linkWhatsApp(c.telefone);
-        const linkTel = c.telefone ? (urlWa ? `<span class="telefone"> | <a href="${urlWa}" target="_blank" rel="noopener">${htmlIconeMsg()} ${c.telefone}</a></span>` : `<span class="telefone"> | 📞 ${c.telefone}</span>`) : '';
+        // Só o ícone do WhatsApp (ao lado do Prontuário); sem WhatsApp válido, ícone de telefone que liga
+        const primeiroNome = escHtml((c.nome || '').split(' ')[0]);
+        const iconeContato = urlWa
+          ? `<a class="btn-wa-icone" href="${urlWa}" target="_blank" rel="noopener" aria-label="Chamar ${primeiroNome} no WhatsApp">${htmlIconeMsg().replace(/width="18" height="18"/, 'width="28" height="28"')}</a>`
+          : (c.telefone ? `<a class="btn-wa-icone" href="tel:${escHtml(c.telefone.replace(/[^\d+]/g, ''))}" aria-label="Ligar para ${primeiroNome}">📞</a>` : '');
         const valAnotacao = c.anotacao || '';
         const visApp = (c.visitasApp || []).map((v, i) => `<div class="visita-app-linha">📝 Visita registrada no app: <b>${v.d}</b> · ${v.inds.map(k => (MOTIVOS_VISITA[k] || k).replace(/ \(.*$/, '')).join(', ')} <button class="btn-rm-visita" data-chave="${escHtml(chave)}" data-i="${i}" aria-label="Remover visita">✕</button></div>`).join('');
         const retsHtml = (c.retornos || []).map((r, i) => r.feito ? '' : `<div class="retorno-linha">📅 Retorno em <b>${dataBR(r.d)}</b>${r.nota ? ' · ' + escHtml(r.nota) : ''}<span class="acoes-ret"><button class="btn-ret-feito" data-chave="${escHtml(chave)}" data-i="${i}">✓ Feito</button><button class="btn-ret-rm" data-chave="${escHtml(chave)}" data-i="${i}" aria-label="Remover retorno">✕</button></span></div>`).join('');
@@ -899,11 +903,11 @@ function idadeEmAnos(dtStr) {
               <div class="nome">${c.nome}</div>
             </div>
             ${linhaInfoHtml}
-            <div class="endereco">📍 ${c.rua || 'Sem rua cadastrada'}, nº ${numeroComComplemento(c) || 'S/N'}${linkTel}</div>
+            <div class="endereco">📍 ${c.rua || 'Sem rua cadastrada'}, nº ${numeroComComplemento(c) || 'S/N'}</div>
             ${htmlMedidas(c)}
             <div>${tagsHtml}</div>
             ${pendenciasHtml}
-            <button class="btn-prontuario" data-chave="${escHtml(chave)}">📋 Prontuário</button>
+            <div class="linha-prontuario"><button class="btn-prontuario" data-chave="${escHtml(chave)}">📋 Prontuário</button>${iconeContato}</div>
             ${visitaHtml}
             ${anotacaoHtml}
           </div>

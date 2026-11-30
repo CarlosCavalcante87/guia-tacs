@@ -798,3 +798,8 @@ html.escuro .hero-hoje { filter: invert(0.9) hue-rotate(180deg); }
 /* Toast com botão "Desfazer" */
 #toastApp.com-acao { pointer-events: auto; }
 #toastApp .toast-desfazer { margin-left: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid #93c5fd; border-radius: 999px; background: transparent; color: #bfdbfe; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* Cartão do cidadão: Prontuário + ícone do WhatsApp na mesma linha */
+.linha-prontuario { display: flex; gap: 8px; margin-top: 8px; align-items: stretch; }
+.linha-prontuario .btn-prontuario { flex: 1; width: auto; margin: 0; min-height: 48px; }
+.btn-wa-icone { flex: none; width: 48px; min-height: 48px; border: 1px solid #cbd5c8; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 1.3rem; }
