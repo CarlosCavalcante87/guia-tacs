@@ -75,6 +75,10 @@
 
     <div id="view-dashboard" style="display: none;">
       <div id="painel-cards">
+      <div id="restaurarVazio" class="card aviso-backup" style="display:none;">
+        <div>Nenhum dado neste aparelho. Se você já usava o app e os dados sumiram (navegador limpo, celular trocado), restaure o último backup.</div>
+        <div class="aviso-backup-botoes"><button class="btn-sim-mini" id="restPasta" onclick="__protecao.restaurarDaPasta()">📁 Restaurar da pasta</button><button class="btn-sim-mini" onclick="__protecao.escolherArquivo()">📤 Escolher arquivo</button></div>
+      </div>
       <div id="avisoBackup" class="card aviso-backup" style="display:none;">
         <div id="avisoBackupTexto"></div>
         <div class="aviso-backup-botoes"><button class="btn-nao-mini" onclick="adiarAvisoBackup()">Depois</button><button class="btn-sim-mini" onclick="abrirModalBackup()">💾 Fazer backup agora</button></div>
@@ -351,7 +355,7 @@
         <p style="font-size: 0.8rem; color: var(--text-muted); margin: 6px 0 10px;">
           Salva ou recupera todos os dados e anotações do aplicativo.
         </p>
-        <input type="file" id="inputArquivoJSON" accept=".json" style="display: none;" onchange="importarBaseJSON(this.files[0])">
+        <input type="file" id="inputArquivoJSON" accept=".json,.txt,application/json,text/plain" style="display: none;" onchange="importarBaseJSON(this.files[0])">
         <button class="btn btn-json-in" onclick="const i = document.getElementById('inputArquivoJSON'); i.value = ''; i.click()">
           📤 Restaurar backup
         </button>
@@ -359,6 +363,8 @@
           📥 Realizar backup
         </button>
         <div class="al-status" id="statusBackup"></div>
+        <button class="btn btn-json-out" id="btnCompartilhar" style="display:none;" onclick="__protecao.compartilhar()">📲 Enviar backup (WhatsApp, Drive…)</button>
+        <div id="protecaoBox"></div>
       </div>
 
       <div class="card">
@@ -550,5 +556,6 @@
   <script src="./js/indicadores.js"></script>
   <script src="./js/interface.js"></script>
   <script src="./js/prontuario.js"></script>
+  <script src="./js/protecao.js"></script>
 </body>
 </html>

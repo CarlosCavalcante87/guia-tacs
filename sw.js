@@ -24,6 +24,7 @@ const RECURSOS = [
   './js/historico.js', './js/alcance.js',
   './js/indicadores.js',
   './js/interface.js',
+  './js/protecao.js',
   './manifest.json',
   './icone-192.png',
   './icone-512.png'
@@ -41,7 +42,7 @@ self.addEventListener('activate', (e) => {
     caches.keys().then((chaves) => {
       return Promise.all(
         chaves.map((chave) => {
-          if (chave !== CACHE_NAME && chave !== CACHE_FONTES && chave !== 'guia-alertas') return caches.delete(chave);
+          if (chave !== CACHE_NAME && chave !== CACHE_FONTES && chave !== 'guia-alertas' && chave !== 'guia-recebido') return caches.delete(chave);
         })
       );
     })
@@ -50,6 +51,17 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  // Recebe o backup compartilhado (WhatsApp, Drive...) pelo menu "Compartilhar" do Android
+  if (e.request.method === 'POST' && new URL(e.request.url).pathname.endsWith('/receber-backup')) {
+    e.respondWith((async () => {
+      try {
+        const f = (await e.request.formData()).get('arquivo');
+        if (f) await (await caches.open('guia-recebido')).put('./recebido.json', new Response(f));
+      } catch (err) {}
+      return Response.redirect('./index.html?recebido=1', 303);
+    })());
+    return;
+  }
   if (e.request.method !== 'GET') {
     return;
   }
